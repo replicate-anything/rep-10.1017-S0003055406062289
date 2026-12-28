@@ -1,0 +1,13 @@
+claim_id,unit,variable,statistic,value_published,digits,tolerance,source
+t4_fch_abuse_n,FCH,FCH_ABUSE,n,385,0,0,APSR 2006 Table 4
+t4_fch_abuse_mean,FCH,FCH_ABUSE,mean,0.22,2,0.005,APSR 2006 Table 4
+t4_fch_abuse_sd,FCH,FCH_ABUSE,sd,0.26,2,0.005,APSR 2006 Table 4
+t4_sfd_abuse_n,SFD,SFD_ABUSE,n,327,0,0,APSR 2006 Table 4
+t4_sfd_abuse_mean,SFD,SFD_ABUSE,mean,0.25,2,0.005,APSR 2006 Table 4
+t4_sfd_abuse_sd,SFD,SFD_ABUSE,sd,0.26,2,0.005,APSR 2006 Table 4
+t4_fch_home_mean,FCH,FCHathome,mean,0.38,2,0.005,APSR 2006 Table 4
+t4_sfd_home_mean,SFD,SFDathome,mean,0.51,2,0.005,APSR 2006 Table 4
+t4_fch_elf_n,FCH,FCH_ELF,n,242,0,0,APSR 2006 Table 4
+t4_sfd_elf_n,SFD,SFD_ELF,n,232,0,0,APSR 2006 Table 4
+t4_fch_pov_n,FCH,POVERTY,n,423,0,0,APSR 2006 Table 4
+t4_sfd_pov_n,SFD,POVERTY,n,357,0,0,APSR 2006 Table 4

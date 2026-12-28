@@ -1,0 +1,9 @@
+claim_id,model,term,statistic,value_published,digits,tolerance,source
+t2_m1_pov,tab2_m1,POVERTY,coef,0.03,2,0.005,APSR 2006 Table 2 model 1
+t2_m1_home,tab2_m1,FCHathome,coef,-0.02,2,0.005,APSR 2006 Table 2 model 1
+t2_m1_disc,tab2_m1,FCH_DISCIPLINE,coef,-0.776,3,0.001,APSR 2006 Table 2 model 1
+t2_m1_disc_t,tab2_m1,FCH_DISCIPLINE,tstat,-16.85,2,0.02,APSR 2006 Table 2 model 1
+t2_m1_n,tab2_m1,POVERTY,n,368,0,0,APSR 2006 Table 2 model 1
+t2_m1_r2,tab2_m1,POVERTY,r2,0.72,2,0.005,APSR 2006 Table 2 model 1
+t2_m2_mat,tab2_m2,FCH_MATERIAL,coef,0.24,2,0.005,APSR 2006 Table 2 model 2
+t2_m2_disc,tab2_m2,FCH_DISCIPLINE,coef,-0.753,3,0.001,APSR 2006 Table 2 model 2

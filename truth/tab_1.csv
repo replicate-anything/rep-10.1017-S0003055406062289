@@ -1,0 +1,10 @@
+claim_id,model,term,statistic,value_published,digits,tolerance,source
+t1_pov_fch_ols_coef,tab1_m1,POVERTY,coef,0.204,3,0.001,APSR 2006 Table 1
+t1_pov_fch_ols_t,tab1_m1,POVERTY,tstat,1.20,2,0.02,APSR 2006 Table 1
+t1_pov_fch_ols_n,tab1_m1,POVERTY,n,385,0,0,APSR 2006 Table 1
+t1_pov_sfd_ols_coef,tab1_m2,POVERTY,coef,0.159,3,0.001,APSR 2006 Table 1
+t1_home_fch_ols_coef,tab1_m5,FCHathome,coef,-0.166,3,0.001,APSR 2006 Table 1
+t1_home_fch_ols_t,tab1_m5,FCHathome,tstat,-3.35,2,0.02,APSR 2006 Table 1
+t1_home_fch_ols_n,tab1_m5,FCHathome,n,384,0,0,APSR 2006 Table 1
+t1_mat_fch_ols_coef,tab1_m21,FCH_MATERIAL,coef,0.678,3,0.001,APSR 2006 Table 1
+t1_mat_fch_ols_t,tab1_m21,FCH_MATERIAL,tstat,5.70,2,0.02,APSR 2006 Table 1

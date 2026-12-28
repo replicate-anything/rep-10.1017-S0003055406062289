@@ -1,0 +1,45 @@
+{
+  "generated_at": "2026-12-28T10:57:58Z",
+  "folder": "10.1017_s0003055406062289",
+  "doi": "10.1017/s0003055406062289",
+  "prep": {
+    "analysis_data": {
+      "status": "cached",
+      "output": "outputs/analysis_data.dta"
+    }
+  },
+  "replications": {
+    "tab_1": {
+      "status": "ok",
+      "artifact": "outputs/tab_1.html",
+      "format": "html"
+    },
+    "tab_2": {
+      "status": "ok",
+      "artifact": "outputs/tab_2.html",
+      "format": "html"
+    },
+    "tab_3": {
+      "status": "ok",
+      "artifact": "outputs/tab_3.html",
+      "format": "html"
+    },
+    "tab_4": {
+      "status": "ok",
+      "artifact": "outputs/tab_4.html",
+      "format": "html"
+    },
+    "fig_1": {
+      "status": "ok",
+      "artifact": "outputs/fig_1.png",
+      "format": "ggplot"
+    },
+    "fig_2": {
+      "status": "ok",
+      "artifact": "outputs/fig_2.png",
+      "format": "ggplot"
+    }
+  },
+  "study_repo": "replicate-anything/rep-10.1017-S0003055406062289",
+  "study_folder": "rep-10.1017-S0003055406062289"
+}

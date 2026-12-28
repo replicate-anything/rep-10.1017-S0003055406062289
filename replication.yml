@@ -1,0 +1,181 @@
+paper:
+  doi: https://doi.org/10.1017/S0003055406062289
+  article_url: https://www.cambridge.org/core/journals/american-political-science-review/article/abs/handling-and-manhandling-civilians-in-civil-war/4981647EDFE411635EB2086C4A851BFA
+  title: "Handling and Manhandling Civilians in Civil War"
+  journal: American Political Science Review
+  year: 2006
+  author: "Humphreys, Macartan and Weinstein, Jeremy M."
+  source_repository:
+    - https://macartan.github.io/code/apsr2006/
+    - https://macartan.github.io/projects/sierra-leone-excombatants/
+  study_folder: rep-10.1017-S0003055406062289
+  abstract: >
+    Quasi-unit analysis of civilian abuse by fighting factions in Sierra Leone.
+    Stata prep of the posted runrun.do materials, with R estimation of the
+    published tables and figures.
+  dependencies:
+    - haven
+    - sandwich
+    - ggplot2
+
+maintainer:
+  name: Macartan Humphreys
+  email: macartan.humphreys@wzb.eu
+
+collections:
+  - APSR
+
+repo: replicate-anything/rep-10.1017-S0003055406062289
+
+languages:
+  - stata
+  - r
+
+sidebar:
+  - Figures
+  - Tables
+  - Steps
+
+steps:
+  - id: analysis_data
+    type: transform
+    label: Analysis dataset
+    description: Construct quasi-unit abuse, discipline, and covariate measures
+    inputs:
+      - data/SLXC_APSR06.dta
+    outputs:
+      - outputs/analysis_data.dta
+    engine: stata
+    code: code/analysis_data.do
+    shiny_run: false
+
+  - id: tab_1
+    type: table
+    family: Tables
+    label: Table 1
+    description: Bivariate correlates of abuse, with and without faction fixed effects
+    parents:
+      - analysis_data
+    inputs:
+      - outputs/analysis_data.dta
+    engine: r
+    code: code/tab_1.R
+    format: format_tab_1
+    outputs:
+      - outputs/tab_1.html
+      - outputs/tab_1.csv
+    dependencies:
+      - sandwich
+    shiny_run: false
+
+  - id: tab_1_format
+    type: format
+    parent: tab_1
+    code: code/helpers.R
+
+  - id: tab_2
+    type: table
+    family: Tables
+    label: Table 2
+    description: Multivariate correlates of abuse
+    parents:
+      - analysis_data
+    inputs:
+      - outputs/analysis_data.dta
+    engine: r
+    code: code/tab_2.R
+    format: format_tab_2
+    outputs:
+      - outputs/tab_2.html
+      - outputs/tab_2.csv
+    dependencies:
+      - sandwich
+    shiny_run: false
+
+  - id: tab_2_format
+    type: format
+    parent: tab_2
+    code: code/helpers.R
+
+  - id: tab_3
+    type: table
+    family: Tables
+    label: Table 3
+    description: Robustness checks on the dependent variable
+    parents:
+      - analysis_data
+    inputs:
+      - outputs/analysis_data.dta
+    engine: r
+    code: code/tab_3.R
+    format: format_tab_3
+    outputs:
+      - outputs/tab_3.html
+      - outputs/tab_3.csv
+    dependencies:
+      - sandwich
+    shiny_run: false
+
+  - id: tab_3_format
+    type: format
+    parent: tab_3
+    code: code/helpers.R
+
+  - id: tab_4
+    type: table
+    family: Tables
+    label: Table 4
+    description: Summary statistics for FCH and SFD quasi-units
+    parents:
+      - analysis_data
+    inputs:
+      - outputs/analysis_data.dta
+    engine: r
+    code: code/tab_4.R
+    format: format_tab_4
+    outputs:
+      - outputs/tab_4.html
+      - outputs/tab_4.csv
+    shiny_run: false
+
+  - id: tab_4_format
+    type: format
+    parent: tab_4
+    code: code/helpers.R
+
+  - id: fig_1
+    type: figure
+    family: Figures
+    label: Figure 1
+    description: District mean abuse for RUF and CDF; partial reconstruction of the published map
+    parents:
+      - analysis_data
+    inputs:
+      - outputs/analysis_data.dta
+    engine: r
+    code: code/fig_1.R
+    outputs:
+      - outputs/fig_1.png
+      - outputs/fig_1.csv
+    dependencies:
+      - ggplot2
+    shiny_run: false
+    substantive_check: skip
+
+  - id: fig_2
+    type: figure
+    family: Figures
+    label: Figure 2
+    description: Abuse and the share of the quasi-unit fighting at home
+    parents:
+      - analysis_data
+    inputs:
+      - outputs/analysis_data.dta
+    engine: r
+    code: code/fig_2.R
+    outputs:
+      - outputs/fig_2.png
+    dependencies:
+      - ggplot2
+    shiny_run: false
+    substantive_check: skip

@@ -1,0 +1,35 @@
+{
+  "generated_at": "2026-12-28T10:58:07Z",
+  "steps": {
+    "tab_1": {
+      "seconds": 0.78,
+      "status": "ok",
+      "recorded_at": "2026-12-28T10:58:03Z"
+    },
+    "tab_2": {
+      "seconds": 0.38,
+      "status": "ok",
+      "recorded_at": "2026-12-28T10:58:04Z"
+    },
+    "tab_3": {
+      "seconds": 0.34,
+      "status": "ok",
+      "recorded_at": "2026-12-28T10:58:05Z"
+    },
+    "tab_4": {
+      "seconds": 0.16,
+      "status": "ok",
+      "recorded_at": "2026-12-28T10:58:06Z"
+    },
+    "fig_1": {
+      "seconds": 0.25,
+      "status": "ok",
+      "recorded_at": "2026-12-28T10:58:06Z"
+    },
+    "fig_2": {
+      "seconds": 0.28,
+      "status": "ok",
+      "recorded_at": "2026-12-28T10:58:07Z"
+    }
+  }
+}

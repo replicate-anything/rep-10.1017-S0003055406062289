@@ -1,0 +1,6 @@
+claim_id,model,term,statistic,value_published,digits,tolerance,source
+t3_i_fch_disc,tab3_m1,FCH_DISCIPLINE,coef,-0.753,3,0.001,APSR 2006 Table 3 column I FCH
+t3_i_fch_mat,tab3_m1,FCH_MATERIAL,coef,0.24,2,0.005,APSR 2006 Table 3 column I FCH
+t3_i_fch_n,tab3_m1,FCH_DISCIPLINE,n,368,0,0,APSR 2006 Table 3 column I FCH
+t3_ii_fch_disc,tab3_m2,FCH_DISCIPLINE,coef,-0.888,3,0.001,APSR 2006 Table 3 column II FCH
+t3_ii_fch_n,tab3_m2,FCH_DISCIPLINE,n,372,0,0,APSR 2006 Table 3 column II FCH
