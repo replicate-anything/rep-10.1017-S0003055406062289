@@ -3,27 +3,14 @@
 
 make_tab_4 <- function(data) {
   d <- as.data.frame(data, stringsAsFactors = FALSE)
-  for (nm in names(d)) {
-    if (inherits(d[[nm]], "haven_labelled") || is.numeric(d[[nm]])) {
-      d[[nm]] <- as.numeric(d[[nm]])
-    }
-  }
-  if (!"FCHemb" %in% names(d) && "FCHembedded" %in% names(d)) {
-    d$FCHemb <- d$FCHembedded
-  }
-  if (!"SFDemb" %in% names(d) && "SFDembedded" %in% names(d)) {
-    d$SFDemb <- d$SFDembedded
-  }
-
   sfd_vars <- c(
     "SFD_ABUSE", "POVERTY", "SFDathome", "SFD_SAME_tribe", "SFDcontrol",
-    "SFD_MATERIAL", "SFDemb", "SFD_ELF", "SFD_DISCIPLINE", "SFDage", "SFDabducted"
+    "SFD_MATERIAL", "SFDembedded", "SFD_ELF", "SFD_DISCIPLINE", "SFDage", "SFDabducted"
   )
   fch_vars <- c(
     "FCH_ABUSE", "POVERTY", "FCHathome", "FCH_SAME_tribe", "FCHcontrol",
-    "FCH_MATERIAL", "FCHemb", "FCH_ELF", "FCH_DISCIPLINE", "FCHage", "FCHabducted"
+    "FCH_MATERIAL", "FCHembedded", "FCH_ELF", "FCH_DISCIPLINE", "FCHage", "FCHabducted"
   )
-
   sfd <- d[d$SFDtag == 1, , drop = FALSE]
   fch <- d[d$FCHtag == 1, , drop = FALSE]
   sfd_rows <- lapply(sfd_vars, function(v) {

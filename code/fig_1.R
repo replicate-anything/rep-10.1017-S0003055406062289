@@ -4,11 +4,7 @@
 
 make_fig_1 <- function(data) {
   d <- as.data.frame(data, stringsAsFactors = FALSE)
-  for (nm in names(d)) {
-    if (inherits(d[[nm]], "haven_labelled") || is.numeric(d[[nm]])) {
-      d[[nm]] <- as.numeric(d[[nm]])
-    }
-  }
+  d$RESPLOC_L2 <- as.numeric(d$RESPLOC_L2)
 
   sub <- d[d$RUF == 1 | d$CDF == 1, , drop = FALSE]
   means <- stats::aggregate(

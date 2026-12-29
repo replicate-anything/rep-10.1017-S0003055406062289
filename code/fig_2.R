@@ -3,11 +3,6 @@
 
 make_fig_2 <- function(data) {
   d <- as.data.frame(data, stringsAsFactors = FALSE)
-  for (nm in names(d)) {
-    if (inherits(d[[nm]], "haven_labelled") || is.numeric(d[[nm]])) {
-      d[[nm]] <- as.numeric(d[[nm]])
-    }
-  }
 
   fch <- d[d$FCHtag == 1, , drop = FALSE]
   panels <- list(
@@ -19,7 +14,7 @@ make_fig_2 <- function(data) {
     sub <- panels[[panel]]
     ok <- stats::complete.cases(sub[c("FCH_ABUSE", "FCHathome", "N_comp_FCH")])
     sub <- sub[ok, , drop = FALSE]
-    fit <- stats::lm(FCH_ABUSE ~ FCHathome, data = sub, weights = N_comp_FCH)
+    fit <- estimatr::lm_robust(FCH_ABUSE ~ FCHathome, data = sub, weights = N_comp_FCH)
     sub$fit <- stats::predict(fit, newdata = sub)
     sub$panel <- panel
     sub

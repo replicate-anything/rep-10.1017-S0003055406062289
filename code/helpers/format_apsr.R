@@ -4,9 +4,6 @@
 apsr_read_csv <- function(name) {
   root <- Sys.getenv("REPLICATE_STUDY_ROOT", unset = ".")
   path <- file.path(root, "outputs", name)
-  if (!file.exists(path)) {
-    stop("Missing ", path, call. = FALSE)
-  }
   utils::read.csv(path, stringsAsFactors = FALSE, check.names = FALSE)
 }
 

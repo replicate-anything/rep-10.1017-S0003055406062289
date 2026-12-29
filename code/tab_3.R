@@ -1,32 +1,20 @@
 # replicateEverything provenance: translation (Stata -> R)
 # Table 3 — robustness checks on the dependent variable.
 # Published Table 3 uses the Table3 models, not the unpublished Table3b ELF block.
-# Weighted OLS with faction fixed effects, Stata-style aweights, HC1 cluster-robust SEs.
+# Weighted OLS with faction fixed effects and Stata-style cluster SEs.
 
 make_tab_3 <- function(data) {
   d <- as.data.frame(data, stringsAsFactors = FALSE)
-  for (nm in names(d)) {
-    if (inherits(d[[nm]], "haven_labelled") || is.numeric(d[[nm]])) {
-      d[[nm]] <- as.numeric(d[[nm]])
-    }
-  }
-  if (!"Faction_R" %in% names(d) && "Faction_Rand" %in% names(d)) {
-    d$Faction_R <- d$Faction_Rand
-  }
-  if (!"FCHemb" %in% names(d) && "FCHembedded" %in% names(d)) {
-    d$FCHemb <- d$FCHembedded
-  }
-  if (!"SFDemb" %in% names(d) && "SFDembedded" %in% names(d)) {
-    d$SFDemb <- d$SFDembedded
-  }
+  d$Faction_Rand <- as.numeric(d$Faction_Rand)
+  d$RESPLOC_L2 <- as.numeric(d$RESPLOC_L2)
 
   fch_x <- c(
     "POVERTY", "FCHathome", "FCH_SAME_tribe", "FCHcontrol", "FCH_MATERIAL",
-    "FCHemb", "FCH_DISCIPLINE", "FCHage", "FCHabducted"
+    "FCHembedded", "FCH_DISCIPLINE", "FCHage", "FCHabducted"
   )
   sfd_x <- c(
     "POVERTY", "SFDathome", "SFD_SAME_tribe", "SFDcontrol", "SFD_MATERIAL",
-    "SFDemb", "SFD_DISCIPLINE", "SFDage", "SFDabducted"
+    "SFDembedded", "SFD_DISCIPLINE", "SFDage", "SFDabducted"
   )
   specs <- list(
     tab3_m1 = list(y = "FCH_ABUSE", x = fch_x, tag = "FCHtag", w = "N_comp_FCH", cl = "RESPLOC_L3"),
@@ -41,46 +29,43 @@ make_tab_3 <- function(data) {
     tab3_m10 = list(y = "SFD_ABUSE_NOD", x = sfd_x, tag = "SFDtag", w = "N_comp_SFD", cl = "RESPLOC_L2")
   )
 
-  models <- lapply(specs, function(s) {
-    need <- unique(c(s$y, s$x, s$w, s$cl, s$tag, "Faction_R"))
+  lapply(specs, function(s) {
+    need <- unique(c(s$y, s$x, s$w, s$cl, s$tag, "Faction_Rand"))
     dat <- d[d[[s$tag]] == 1, , drop = FALSE]
     dat <- dat[stats::complete.cases(dat[need]), , drop = FALSE]
-    fit <- stats::lm(
-      stats::as.formula(paste(s$y, "~", paste(c(s$x, "factor(Faction_R)"), collapse = " + "))),
+    estimatr::lm_robust(
+      stats::as.formula(paste(s$y, "~", paste(c(s$x, "factor(Faction_Rand)"), collapse = " + "))),
       data = dat,
-      weights = dat[[s$w]]
-    )
-    V <- sandwich::vcovCL(fit, cluster = dat[[s$cl]], type = "HC1")
-    b <- stats::coef(fit)
-    se <- sqrt(pmax(0, diag(V)))
-    names(se) <- names(b)
-    list(coef = b, tstat = b / se, n = stats::nobs(fit), r2 = summary(fit)$r.squared)
-  })
-
-  rows <- lapply(names(models), function(model) {
-    m <- models[[model]]
-    data.frame(
-      model = model,
-      term = names(m$coef),
-      coef = as.numeric(m$coef),
-      tstat = as.numeric(m$tstat),
-      n = m$n,
-      r2 = m$r2,
-      stringsAsFactors = FALSE
+      weights = dat[[s$w]],
+      clusters = dat[[s$cl]],
+      se_type = "stata"
     )
   })
-  do.call(rbind, rows)
 }
 
 format_tab_3 <- function(object) {
-  utils::write.csv(object, file.path("outputs", "tab_3.csv"), row.names = FALSE)
+  rows <- lapply(names(object), function(model) {
+    fit <- object[[model]]
+    td <- estimatr::tidy(fit)
+    data.frame(
+      model = model,
+      term = td$term,
+      coef = td$estimate,
+      tstat = td$statistic,
+      n = fit$nobs,
+      r2 = fit$r.squared,
+      stringsAsFactors = FALSE
+    )
+  })
+  out <- do.call(rbind, rows)
+  utils::write.csv(out, file.path("outputs", "tab_3.csv"), row.names = FALSE)
   show <- data.frame(
-    Model = object$model,
-    Term = object$term,
-    Coefficient = sprintf("%.3f", object$coef),
-    t = sprintf("%.2f", object$tstat),
-    N = object$n,
-    R2 = sprintf("%.2f", object$r2),
+    Model = out$model,
+    Term = out$term,
+    Coefficient = sprintf("%.3f", out$coef),
+    t = sprintf("%.2f", out$tstat),
+    N = out$n,
+    R2 = sprintf("%.2f", out$r2),
     stringsAsFactors = FALSE
   )
   esc <- function(x) {
