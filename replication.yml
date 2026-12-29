@@ -24,6 +24,7 @@ maintainer:
 
 collections:
   - APSR
+  - M
 
 repo: replicate-anything/rep-10.1017-S0003055406062289
 
@@ -71,7 +72,7 @@ steps:
   - id: tab_1_format
     type: format
     parent: tab_1
-    code: code/helpers.R
+    code: code/tab_1.R
 
   - id: tab_2
     type: table
@@ -95,7 +96,7 @@ steps:
   - id: tab_2_format
     type: format
     parent: tab_2
-    code: code/helpers.R
+    code: code/tab_2.R
 
   - id: tab_3
     type: table
@@ -119,7 +120,7 @@ steps:
   - id: tab_3_format
     type: format
     parent: tab_3
-    code: code/helpers.R
+    code: code/tab_3.R
 
   - id: tab_4
     type: table
@@ -141,7 +142,7 @@ steps:
   - id: tab_4_format
     type: format
     parent: tab_4
-    code: code/helpers.R
+    code: code/tab_4.R
 
   - id: fig_1
     type: figure
